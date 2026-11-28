@@ -7,6 +7,8 @@
    ============================================================ */
 
 /* ── Comune ── */
+/* Anche nella finestra di stampa, dove app.css non c'è: il margine interno sta dentro i 63 mm della carta */
+.carta, .carta *, .carta *::before, .carta *::after, .scheda, .scheda * { box-sizing: border-box; }
 .scheda { width: 100%; max-width: 440px; font-size: 1rem; line-height: 1.45; overflow-wrap: break-word; }
 .scheda p { margin: 0; }
 .scheda .sv { margin: 0 0 .5em; }
