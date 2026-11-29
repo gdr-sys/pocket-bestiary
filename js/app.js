@@ -317,7 +317,7 @@ const Pocket = (() => {
       // aggiorna subito le immagini, senza ridisegnare: il cursore resta sotto il dito
       document.querySelectorAll('#palco .c-fig img, #palco .rt-fig img').forEach(img => {
         img.style.objectPosition = '50% ' + (q.y ?? 50) + '%';
-        if (img.closest('.c-fig')) { img.style.transform = 'scale(' + (q.z ?? 1) + ')'; img.style.transformOrigin = '50% ' + (q.y ?? 50) + '%'; }
+        img.style.transform = 'scale(' + (q.z ?? 1) + ')'; img.style.transformOrigin = '50% ' + (q.y ?? 50) + '%';
       });
       const r = bc.querySelector('#inq-reset'); if (r) r.hidden = false;
     });

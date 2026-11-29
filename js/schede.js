@@ -290,7 +290,7 @@ const Schede = (() => {
   const retro = (m, formato, opz = {}) => {
     const f = FORMATI[formato] || FORMATI.poker;
     const i = opz.immagine !== false && ['retro', 'entrambi'].includes(opz.posizione) && typeof Immagini !== 'undefined' ? Immagini.per(m) : null;
-    if (i) { const q = inquadratura(m); return '<article class="carta retro con-fig' + (opz.coloreTipo === false ? ' neutra' : '') + (i.propria ? ' propria' : '') + '" style="--w:' + f.w + 'mm;--h:' + f.h + 'mm;--tinta:' + tinta(m) + ';"><figure class="rt-fig"><img src="' + esc(i.src) + '" alt="" style="object-position:50% ' + (q.y ?? 40) + '%"></figure><div class="rt-nome"><b>' + esc(m.nome) + '</b><small>' + esc(m._tipo || '') + ' · GS ' + T.gsEtichetta(Number(m.grado_sfida?.valore ?? 0)) + '</small></div></article>'; }
+    if (i) { const q = inquadratura(m); return '<article class="carta retro con-fig' + (opz.coloreTipo === false ? ' neutra' : '') + (i.propria ? ' propria' : '') + '" style="--w:' + f.w + 'mm;--h:' + f.h + 'mm;--tinta:' + tinta(m) + ';"><figure class="rt-fig"><img src="' + esc(i.src) + '" alt="" style="object-position:50% ' + (q.y ?? 40) + '%;transform:scale(' + (q.z ?? 1) + ');transform-origin:50% ' + (q.y ?? 40) + '%"></figure><div class="rt-nome"><b>' + esc(m.nome) + '</b><small>' + esc(m._tipo || '') + ' · GS ' + T.gsEtichetta(Number(m.grado_sfida?.valore ?? 0)) + '</small></div></article>'; }
     return '<article class="carta retro' + (opz.coloreTipo === false ? ' neutra' : '') + '" style="--w:' + f.w + 'mm;--h:' + f.h + 'mm;--tinta:' + tinta(m) + ';"><div class="rt"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#segno"/></svg><b>' + esc(m._tipo || '') + '</b><small>Pocket Bestiary</small></div></article>';
   };
 
