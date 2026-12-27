@@ -104,6 +104,7 @@ const Pocket = (() => {
     $('#btn-modifica').hidden = base._ed !== 'homebrew';
     $('#btn-salva-hb').textContent = base._ed === 'homebrew' ? 'Duplica' : 'Salva tra i miei';
     $('#menu-altro [data-azione="elimina"]').hidden = base._ed !== 'homebrew';
+    $('#menu-altro [data-azione="manda-gm"]').hidden = base._ed !== 'homebrew';
     $('#menu-altro [data-azione="confronta"]').hidden = !Dati.gemello(base);
     $('#menu-altro [data-azione="togli-immagine"]').hidden = !Immagini.haPropria(base._ref);
     $('#menu-altro [data-azione="immagine"]').textContent = Immagini.haPropria(base._ref) ? 'Cambia la tua immagine' : 'Usa una tua immagine';
@@ -279,6 +280,7 @@ const Pocket = (() => {
       if (az === 'elimina' && !b.dataset.conferma) { b.dataset.conferma = '1'; b.textContent = 'Tocca ancora per eliminare'; return; }
       chiudiMenu();
       const m = mostroCorrente();
+      if (az === 'manda-gm') { Passaggio.manda([Dati.trova(stato.sel)]); return; }
       if (az === 'immagine') { $('#file-immagine').click(); return; }
       if (az === 'togli-immagine') { await Immagini.togli(stato.sel); disegnaElenco(); disegnaScheda(); avviso('Torna l’illustrazione dell’app'); return; }
       if (az === 'stampa') { if (Dati.pref('stile') === 'carta') { Dati.aggiungiMazzo(stato.sel, stato.varianti[stato.sel]); aggiornaConta(); Mazzo.stampa(); } else window.print(); }
@@ -373,6 +375,8 @@ const Pocket = (() => {
       if (!Dati.homebrew.length) { avviso('Non hai ancora mostri tuoi da salvare'); return; }
       scaricaFile('pocket-bestiary-mostri.json', Dati.esportaHB()); avviso(Dati.homebrew.length + (Dati.homebrew.length === 1 ? ' mostro salvato nel file' : ' mostri salvati nel file'));
     });
+    $('#manda-gm').addEventListener('click', () => { $('#impostazioni').close(); Passaggio.manda(Dati.homebrew); });
+    $('#ricevi-gm').addEventListener('click', () => { $('#impostazioni').close(); Passaggio.incolla(); });
     $('#importa').addEventListener('change', async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try { const n = Dati.importaHB(await f.text()); riepilogo(); riempiFiltri(); disegnaElenco(); avviso(n ? n + (n === 1 ? ' mostro caricato' : ' mostri caricati') : 'Nel file non ho trovato mostri'); }
@@ -380,7 +384,7 @@ const Pocket = (() => {
       e.target.value = '';
     });
 
-    window.addEventListener('hashchange', instrada);
+    window.addEventListener('hashchange', () => { if (!Passaggio.daIndirizzo()) instrada(); });
     Mazzo.collega();
   };
 
@@ -399,7 +403,10 @@ const Pocket = (() => {
     riepilogo();
     disegnaElenco();
     if (!location.hash) history.replaceState(null, '', '#bestiario');
+    const arrivo = location.hash.startsWith('#ricevi=') ? location.hash : '';
+    if (arrivo) history.replaceState(null, '', '#bestiario');
     instrada();
+    if (arrivo) Passaggio.daTesto(arrivo);
     if (!stato.sel && matchMedia('(min-width: 881px)').matches && (location.hash === '#bestiario' || location.hash === '')) {
       const primo = Dati.trova('2024:drago_rosso_giovane') || Dati.trova('2024:aboleth');
       if (primo) apriMostro(primo._ref, { scorri: false });

@@ -360,3 +360,10 @@ textarea.campo { min-height: 84px; resize: vertical; line-height: 1.5; }
 .posto-comandi { gap: 8px; }
 .posto-comandi span { margin-right: auto; }
 .app-social-logo svg[fill="none"] { fill: none; }
+
+/* Passaggio da e verso Pocket GM Screen (js/passaggio.js) */
+.ps-lista { display: grid; gap: 6px; max-height: 46dvh; overflow-y: auto; }
+.ps-voce { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 16px; border-radius: 16px; background: var(--tessera); cursor: pointer; }
+.ps-voce input { width: 22px; height: 22px; flex: none; accent-color: var(--ac); }
+.ps-voce strong { display: block; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ps-voce small { display: block; margin-top: 2px; font-size: .9rem; color: var(--testo-medio); }

@@ -38,6 +38,7 @@ const Editor = (() => {
     const bc = m.bonus_competenza ?? GS.competenza(m.grado_sfida?.valore ?? 0);
     s.id = m._ed === 'homebrew' ? m.id : '';
     s.origine = m.origine || (m._ed !== 'homebrew' ? m.id : '');
+    if (m._ed === 'homebrew' && /^https:/.test(m.immagine || '')) s.immagine = m.immagine;
     s.nome = m.nome; s.formato = m._formato || m.formato || '2024';
     s.dimensione = dimNorm(m.dimensione); s.tipo = m.tipo || ''; s.allineamento = m.allineamento || '';
     s.ca = m.classe_armatura ?? 10; s.armatura = m.armatura || '';
@@ -97,6 +98,7 @@ const Editor = (() => {
       grado_sfida: { valore: S.gs, punti_esperienza: GS.pe(S.gs) }, bonus_competenza: bc,
       iniziativa: { bonus: caratteristiche.destrezza.modificatore, valore: 10 + caratteristiche.destrezza.modificatore },
     };
+    if (S.immagine && !togliImmagine) m.immagine = S.immagine;
     ELENCHI.forEach(([k]) => { m[k] = S[k].filter(x => x.nome.trim() || x.descrizione.trim()).map(x => ({ nome: x.nome.trim(), descrizione: x.descrizione.trim() })); });
     if (S.legg.some(x => x.nome.trim())) m.azioni_leggendarie = { utilizzi: S.leggN || '3', descrizione_utilizzi: S.leggUso.trim(), azioni: S.legg.filter(x => x.nome.trim()).map(x => ({ nome: x.nome.trim(), descrizione: x.descrizione.trim() })) };
     ['vulnerabilita', 'resistenze', 'immunita_danni', 'immunita_condizione', 'lingue', 'equipaggiamento'].forEach(k => { if (!m[k].length) delete m[k]; });
