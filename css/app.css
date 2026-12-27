@@ -333,11 +333,6 @@ textarea.campo { min-height: 84px; resize: vertical; line-height: 1.5; }
 .app-firma { margin: 24px auto 0; padding: 32px max(var(--margine), env(safe-area-inset-left, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(var(--margine), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .app-firma p { margin: 0; color: var(--testo-quieto); font-size: .85rem; }
 .app-firma .srd { max-width: 62ch; font-size: .78rem; }
-.famiglia { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
-.famiglia span { width: 100%; font-size: .82rem; font-weight: 700; color: var(--testo-quieto); }
-.famiglia a { display: grid; gap: 2px; padding: 12px 18px; border-radius: 16px; background: var(--tessera); color: var(--testo-medio); text-decoration: none; font-size: .85rem; text-align: left; transition: background-color .15s; }
-.famiglia a strong { font-family: var(--font-titoli); font-weight: 400; font-size: 1.15rem; color: var(--testo); }
-.famiglia a:hover { background: var(--tessera-su); }
 .app-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .app-social-logo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--testo-medio); border: 1px solid var(--filo); background: var(--fondo-alto); transition: color .15s, border-color .15s; }
 .app-social-logo:hover, .app-social-logo:focus-visible { color: var(--ac-testo); border-color: var(--ac); outline: none; }
