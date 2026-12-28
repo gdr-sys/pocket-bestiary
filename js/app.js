@@ -363,6 +363,12 @@ const Pocket = (() => {
     $('#conto-crea').addEventListener('click', () => conto(() => Account.conEmail($('#conto-mail').value.trim(), $('#conto-pw').value, true)));
     $('#conto-recupera').addEventListener('click', () => conto(async () => { const m = $('#conto-mail').value.trim(); if (!m) throw { code: 'auth/invalid-email' }; await Account.recupera(m); avviso('Ti ho mandato un’email per scegliere una nuova password'); }));
     $('#conto-esci').addEventListener('click', () => conto(() => Account.esci()));
+    $('#conto-elimina').addEventListener('click', () => EliminaAccount.chiedi({
+      cancella: ['L’account, che è lo stesso di Pocket Bestiary, Pocket Inventory e Pocket Grimoire.', 'Tutto quello che hai salvato online in queste tre app: mostri, oggetti, incantesimi, mazzi, immagini e link condivisi.'],
+      resta: ['Quello che vedi su questo dispositivo. Per sicurezza salvalo prima in un file.'],
+      password: Account.haPassword(), esegui: Account.elimina, messaggio: Account.messaggio,
+      fatto: () => avviso('Account eliminato'),
+    }));
     $('#conto-sync').addEventListener('click', () => conto(() => Account.sincronizza()));
 
     // impostazioni

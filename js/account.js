@@ -51,6 +51,8 @@ const Account = (() => {
     'auth/popup-closed-by-user': 'Hai chiuso la finestra di Google prima di finire.',
     'auth/account-exists-with-different-credential': 'Questa email è registrata con un altro metodo di accesso.',
     'permission-denied': 'Il server non permette ancora di salvare i mostri: vanno aggiornate le regole di Firebase.',
+    'auth/user-mismatch': 'Hai scelto un account diverso da quello con cui sei dentro.',
+    'auth/popup-blocked': 'Il browser ha bloccato la finestra di Google: permettila e riprova.',
     'unavailable': 'Nessuna connessione: riprova quando sei online.',
   };
   const messaggio = (err) => MESSAGGI[err && err.code] || 'Qualcosa non ha funzionato' + (err && err.code ? ' (' + err.code + ')' : '') + '.';
@@ -183,8 +185,20 @@ const Account = (() => {
   const recupera = async (email) => { await caricaFirebase(); return fb.auth.sendPasswordResetEmail(email); };
   const esci = async () => { if (fb) await fb.auth.signOut(); };
 
+  // Elimina l'account e i dati online di tutte e tre le app che lo usano; sul dispositivo non si tocca niente
+  const elimina = async (password) => {
+    await caricaFirebase();
+    if (!utente) return;
+    const u = utente;
+    await EliminaAccount.riconferma(u, password);
+    clearTimeout(timer); applico = true; // da qui nessun salvataggio deve più ripartire
+    try { await EliminaAccount.datiCataloghi(fb.db, u.uid); await u.delete(); }
+    finally { applico = false; }
+  };
+  const haPassword = () => !!utente && EliminaAccount.conPassword(utente);
+
   const avvia = () => { if (leggi(K_ACCESSO) === '1' && navigator.onLine !== false) caricaFirebase().catch(() => imposta('offline')); };
   window.addEventListener('online', () => { if (utente) sincronizza(); });
 
-  return { avvia, caricaFirebase, conGoogle, conEmail, recupera, esci, sincronizza, cambiato, messaggio, info, errore: () => erroreUltimo, ascolta: (f) => { ascoltatori.push(f); f(info()); } };
+  return { avvia, caricaFirebase, conGoogle, conEmail, recupera, esci, elimina, haPassword, sincronizza, cambiato, messaggio, info, errore: () => erroreUltimo, ascolta: (f) => { ascoltatori.push(f); f(info()); } };
 })();
