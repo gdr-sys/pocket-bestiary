@@ -1,6 +1,6 @@
 /* Pocket Bestiary — copia locale per l'uso senza internet. Cambia VERSIONE a ogni rilascio. */
-const VERSIONE = 'pb-17';
-const FILE = ['./', 'index.html', 'css/caratteri.css', 'css/app.css', 'css/famiglia.css', 'icons/famiglia/gm.svg', 'icons/famiglia/hero.svg', 'icons/famiglia/inventory.svg', 'icons/famiglia/grimoire.svg', 'css/schede.css',
+const VERSIONE = 'pb-18';
+const FILE = ['./', 'index.html', 'css/caratteri.css', 'css/app.css', 'css/famiglia.css', 'icons/famiglia/gm.svg', 'icons/famiglia/hero.svg', 'icons/famiglia/inventory.svg', 'icons/famiglia/scribe.svg', 'icons/famiglia/grimoire.svg', 'css/schede.css',
   'js/testi.js', 'js/gs.js', 'js/dati.js', 'js/immagini.js', 'js/elimina-account.js', 'js/account.js', 'privacy', 'js/schede.js', 'js/editor.js', 'js/mazzo.js', 'js/passaggio.js', 'js/app.js',
   'data/mostri-2014.json', 'data/mostri-2024.json', 'icons/favicon.svg', 'img/scene/bestiario.webp', 'img/scene/crea.webp', 'img/scene/mazzo.webp', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())); });
